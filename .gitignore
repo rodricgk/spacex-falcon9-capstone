@@ -1,0 +1,10 @@
+# Downloaded inputs
+/*.csv
+/API_call_spacex_api.json
+# Locally regenerated artifacts
+/results/results.json
+/results/falcon9_rebuilt_labels.csv
+/results/sql_date_corrections.csv
+__pycache__/
+.ipynb_checkpoints/
+.venv/

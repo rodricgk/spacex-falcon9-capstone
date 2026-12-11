@@ -1,0 +1,7 @@
+pandas
+numpy
+scikit-learn
+threadpoolctl
+folium
+dash
+plotly

@@ -1,0 +1,1151 @@
+{
+  "data_collection": {
+    "rows": 107,
+    "single": 95,
+    "falcon9": 99,
+    "selected": 90,
+    "columns": 8
+  },
+  "wrangling": {
+    "class_counts": [
+      30,
+      60
+    ],
+    "dates": [
+      "2010-06-04",
+      "2020-11-05"
+    ],
+    "features": 83,
+    "landing_pad_missing": 26,
+    "outcomes": {
+      "True ASDS": 41,
+      "None None": 19,
+      "True RTLS": 14,
+      "False ASDS": 6,
+      "True Ocean": 5,
+      "False Ocean": 2,
+      "None ASDS": 2,
+      "False RTLS": 1
+    }
+  },
+  "eda": {
+    "year": [
+      {
+        "Year": "2010",
+        "size": 1,
+        "sum": 0,
+        "mean": 0.0
+      },
+      {
+        "Year": "2012",
+        "size": 1,
+        "sum": 0,
+        "mean": 0.0
+      },
+      {
+        "Year": "2013",
+        "size": 3,
+        "sum": 0,
+        "mean": 0.0
+      },
+      {
+        "Year": "2014",
+        "size": 6,
+        "sum": 2,
+        "mean": 0.3333333333
+      },
+      {
+        "Year": "2015",
+        "size": 6,
+        "sum": 2,
+        "mean": 0.3333333333
+      },
+      {
+        "Year": "2016",
+        "size": 8,
+        "sum": 5,
+        "mean": 0.625
+      },
+      {
+        "Year": "2017",
+        "size": 18,
+        "sum": 15,
+        "mean": 0.8333333333
+      },
+      {
+        "Year": "2018",
+        "size": 18,
+        "sum": 11,
+        "mean": 0.6111111111
+      },
+      {
+        "Year": "2019",
+        "size": 10,
+        "sum": 9,
+        "mean": 0.9
+      },
+      {
+        "Year": "2020",
+        "size": 19,
+        "sum": 16,
+        "mean": 0.8421052632
+      }
+    ],
+    "orbit": [
+      {
+        "Orbit": "ES-L1",
+        "size": 1,
+        "sum": 1,
+        "mean": 1.0
+      },
+      {
+        "Orbit": "GEO",
+        "size": 1,
+        "sum": 1,
+        "mean": 1.0
+      },
+      {
+        "Orbit": "GTO",
+        "size": 27,
+        "sum": 14,
+        "mean": 0.5185185185
+      },
+      {
+        "Orbit": "HEO",
+        "size": 1,
+        "sum": 1,
+        "mean": 1.0
+      },
+      {
+        "Orbit": "ISS",
+        "size": 21,
+        "sum": 13,
+        "mean": 0.619047619
+      },
+      {
+        "Orbit": "LEO",
+        "size": 7,
+        "sum": 5,
+        "mean": 0.7142857143
+      },
+      {
+        "Orbit": "MEO",
+        "size": 3,
+        "sum": 2,
+        "mean": 0.6666666667
+      },
+      {
+        "Orbit": "PO",
+        "size": 9,
+        "sum": 6,
+        "mean": 0.6666666667
+      },
+      {
+        "Orbit": "SO",
+        "size": 1,
+        "sum": 0,
+        "mean": 0.0
+      },
+      {
+        "Orbit": "SSO",
+        "size": 5,
+        "sum": 5,
+        "mean": 1.0
+      },
+      {
+        "Orbit": "VLEO",
+        "size": 14,
+        "sum": 12,
+        "mean": 0.8571428571
+      }
+    ],
+    "site": [
+      {
+        "LaunchSite": "CCAFS SLC 40",
+        "size": 55,
+        "sum": 33,
+        "mean": 0.6
+      },
+      {
+        "LaunchSite": "KSC LC 39A",
+        "size": 22,
+        "sum": 17,
+        "mean": 0.7727272727
+      },
+      {
+        "LaunchSite": "VAFB SLC 4E",
+        "size": 13,
+        "sum": 10,
+        "mean": 0.7692307692
+      }
+    ],
+    "late": [
+      {
+        "Period": "2010–2016",
+        "size": 25,
+        "sum": 9,
+        "mean": 0.36
+      },
+      {
+        "Period": "2017–2020",
+        "size": 65,
+        "sum": 51,
+        "mean": 0.7846153846
+      }
+    ]
+  },
+  "sql": [
+    {
+      "columns": [
+        "Launch site"
+      ],
+      "query": "SELECT DISTINCT site FROM flights ORDER BY site",
+      "rows": [
+        [
+          "CCAFS LC-40"
+        ],
+        [
+          "CCAFS SLC-40"
+        ],
+        [
+          "KSC LC-39A"
+        ],
+        [
+          "VAFB SLC-4E"
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "Date",
+        "Launch site",
+        "Booster"
+      ],
+      "query": "SELECT date,site,booster FROM flights WHERE site LIKE \"CCA%\" ORDER BY date,time LIMIT 5",
+      "rows": [
+        [
+          "2010-06-04",
+          "CCAFS LC-40",
+          "F9 v1.0  B0003"
+        ],
+        [
+          "2010-12-08",
+          "CCAFS LC-40",
+          "F9 v1.0  B0004"
+        ],
+        [
+          "2012-05-22",
+          "CCAFS LC-40",
+          "F9 v1.0  B0005"
+        ],
+        [
+          "2012-10-08",
+          "CCAFS LC-40",
+          "F9 v1.0  B0006"
+        ],
+        [
+          "2013-03-01",
+          "CCAFS LC-40",
+          "F9 v1.0  B0007"
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "NASA CRS mass (kg)",
+        "Rows"
+      ],
+      "query": "SELECT SUM(mass),COUNT(*) FROM flights WHERE customer = \"NASA (CRS)\"",
+      "rows": [
+        [
+          45596,
+          20
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "Average mass (kg)",
+        "Rows"
+      ],
+      "query": "SELECT ROUND(AVG(mass),2),COUNT(*) FROM flights WHERE booster LIKE \"F9 v1.1%\"",
+      "rows": [
+        [
+          2534.67,
+          15
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "First date",
+        "Booster"
+      ],
+      "query": "SELECT date,booster FROM flights WHERE landing=\"Success (ground pad)\" ORDER BY date LIMIT 1",
+      "rows": [
+        [
+          "2015-12-22",
+          "F9 FT B1019"
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "Booster",
+        "Payload (kg)"
+      ],
+      "query": "SELECT DISTINCT booster,mass FROM flights WHERE landing=\"Success (drone ship)\" AND mass>4000 AND mass<6000 ORDER BY mass,booster",
+      "rows": [
+        [
+          "F9 FT B1026",
+          4600
+        ],
+        [
+          "F9 FT B1022",
+          4696
+        ],
+        [
+          "F9 FT  B1031.2",
+          5200
+        ],
+        [
+          "F9 FT  B1021.2",
+          5300
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "Mission outcome",
+        "Rows"
+      ],
+      "query": "SELECT mission,COUNT(*) AS n FROM flights GROUP BY mission ORDER BY n DESC,mission",
+      "rows": [
+        [
+          "Success",
+          99
+        ],
+        [
+          "Failure (in flight)",
+          1
+        ],
+        [
+          "Success (payload status unclear)",
+          1
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "Booster",
+        "Maximum mass (kg)"
+      ],
+      "query": "SELECT DISTINCT booster,mass FROM flights WHERE mass=(SELECT MAX(mass) FROM flights) ORDER BY booster",
+      "rows": [
+        [
+          "F9 B5 B1048.4",
+          15600
+        ],
+        [
+          "F9 B5 B1048.5",
+          15600
+        ],
+        [
+          "F9 B5 B1049.4",
+          15600
+        ],
+        [
+          "F9 B5 B1049.5",
+          15600
+        ],
+        [
+          "F9 B5 B1049.7",
+          15600
+        ],
+        [
+          "F9 B5 B1051.3",
+          15600
+        ],
+        [
+          "F9 B5 B1051.4",
+          15600
+        ],
+        [
+          "F9 B5 B1051.6",
+          15600
+        ],
+        [
+          "F9 B5 B1056.4",
+          15600
+        ],
+        [
+          "F9 B5 B1058.3",
+          15600
+        ],
+        [
+          "F9 B5 B1060.2",
+          15600
+        ],
+        [
+          "F9 B5 B1060.3",
+          15600
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "Date",
+        "Booster",
+        "Launch site",
+        "Landing outcome"
+      ],
+      "query": "SELECT date,booster,site,landing FROM flights WHERE date LIKE \"2015-%\" AND landing=\"Failure (drone ship)\" ORDER BY date",
+      "rows": [
+        [
+          "2015-01-10",
+          "F9 v1.1 B1012",
+          "CCAFS LC-40",
+          "Failure (drone ship)"
+        ],
+        [
+          "2015-04-14",
+          "F9 v1.1 B1015",
+          "CCAFS LC-40",
+          "Failure (drone ship)"
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "Landing outcome",
+        "Rows"
+      ],
+      "query": "SELECT landing,COUNT(*) AS n FROM flights WHERE date BETWEEN \"2010-06-04\" AND \"2017-03-20\" GROUP BY landing ORDER BY n DESC,landing",
+      "rows": [
+        [
+          "No attempt",
+          10
+        ],
+        [
+          "Success (drone ship)",
+          6
+        ],
+        [
+          "Failure (drone ship)",
+          5
+        ],
+        [
+          "Controlled (ocean)",
+          3
+        ],
+        [
+          "Success (ground pad)",
+          3
+        ],
+        [
+          "Failure (parachute)",
+          2
+        ],
+        [
+          "Uncontrolled (ocean)",
+          2
+        ],
+        [
+          "Precluded (drone ship)",
+          1
+        ]
+      ]
+    }
+  ],
+  "sql_date_correction_count": 26,
+  "folium": {
+    "pad": [
+      28.563197177407144,
+      -80.57682003124195
+    ],
+    "proximity": [
+      {
+        "label": "Coastline",
+        "lat": 28.56409,
+        "lon": -80.56806,
+        "km": 0.8612556874313754
+      },
+      {
+        "label": "Railway",
+        "lat": 28.57217,
+        "lon": -80.58528,
+        "km": 1.2953931864170332
+      },
+      {
+        "label": "Highway",
+        "lat": 28.56385,
+        "lon": -80.57088,
+        "km": 0.5846349828772602
+      }
+    ]
+  },
+  "dash": {
+    "rows": 56,
+    "success": 24,
+    "best_site": "KSC LC-39A",
+    "sites": [
+      {
+        "Launch Site": "CCAFS LC-40",
+        "Lat": 28.562301968,
+        "Long": -80.577356475,
+        "size": 26,
+        "success": 7,
+        "rate": 0.2692307692
+      },
+      {
+        "Launch Site": "CCAFS SLC-40",
+        "Lat": 28.5631971774,
+        "Long": -80.5768200312,
+        "size": 7,
+        "success": 3,
+        "rate": 0.4285714286
+      },
+      {
+        "Launch Site": "KSC LC-39A",
+        "Lat": 28.5732545704,
+        "Long": -80.6468952896,
+        "size": 13,
+        "success": 10,
+        "rate": 0.7692307692
+      },
+      {
+        "Launch Site": "VAFB SLC-4E",
+        "Lat": 34.6328341618,
+        "Long": -120.6107455307,
+        "size": 10,
+        "success": 4,
+        "rate": 0.4
+      }
+    ],
+    "all_pie": [
+      [
+        "KSC LC-39A",
+        10
+      ],
+      [
+        "CCAFS LC-40",
+        7
+      ],
+      [
+        "VAFB SLC-4E",
+        4
+      ],
+      [
+        "CCAFS SLC-40",
+        3
+      ]
+    ],
+    "best_pie": [
+      [
+        "Success",
+        10
+      ],
+      [
+        "Other",
+        3
+      ]
+    ],
+    "limits": [
+      0,
+      10000
+    ],
+    "cohort_dates": [
+      "2010-06-04",
+      "2018-06-04"
+    ]
+  },
+  "classification": {
+    "models": [
+      {
+        "model": "Logistic regression",
+        "cv": 0.8464285714285713,
+        "best": {
+          "logisticregression__C": 0.01
+        },
+        "test": 0.8333333333333334,
+        "balanced": 0.75,
+        "cm": [
+          [
+            3,
+            3
+          ],
+          [
+            0,
+            12
+          ]
+        ],
+        "pred": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "model": "Support vector machine",
+        "cv": 0.8214285714285714,
+        "best": {
+          "svc__C": 0.03162277660168379,
+          "svc__gamma": 0.001,
+          "svc__kernel": "linear"
+        },
+        "test": 0.8333333333333334,
+        "balanced": 0.75,
+        "cm": [
+          [
+            3,
+            3
+          ],
+          [
+            0,
+            12
+          ]
+        ],
+        "pred": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "model": "Decision tree",
+        "cv": 0.8607142857142855,
+        "best": {
+          "decisiontreeclassifier__criterion": "gini",
+          "decisiontreeclassifier__max_depth": 1,
+          "decisiontreeclassifier__min_samples_leaf": 1,
+          "decisiontreeclassifier__min_samples_split": 2,
+          "decisiontreeclassifier__splitter": "best"
+        },
+        "test": 0.8333333333333334,
+        "balanced": 0.75,
+        "cm": [
+          [
+            3,
+            3
+          ],
+          [
+            0,
+            12
+          ]
+        ],
+        "pred": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "model": "K-nearest neighbors",
+        "cv": 0.8482142857142858,
+        "best": {
+          "kneighborsclassifier__algorithm": "auto",
+          "kneighborsclassifier__n_neighbors": 10,
+          "kneighborsclassifier__p": 1
+        },
+        "test": 0.8333333333333334,
+        "balanced": 0.75,
+        "cm": [
+          [
+            3,
+            3
+          ],
+          [
+            0,
+            12
+          ]
+        ],
+        "pred": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "winner": {
+      "model": "Decision tree",
+      "cv": 0.8607142857142855,
+      "best": {
+        "decisiontreeclassifier__criterion": "gini",
+        "decisiontreeclassifier__max_depth": 1,
+        "decisiontreeclassifier__min_samples_leaf": 1,
+        "decisiontreeclassifier__min_samples_split": 2,
+        "decisiontreeclassifier__splitter": "best"
+      },
+      "test": 0.8333333333333334,
+      "balanced": 0.75,
+      "cm": [
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "pred": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "baseline": {
+      "model": "Majority baseline",
+      "cv": 0.6678571428571429,
+      "best": null,
+      "test": 0.6666666666666666,
+      "balanced": 0.5,
+      "cm": [
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "pred": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "train": 72,
+    "test": 18,
+    "features": 83,
+    "actual": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1
+    ],
+    "test_flights": [
+      49,
+      78,
+      82,
+      80,
+      37,
+      85,
+      63,
+      15,
+      75,
+      1,
+      4,
+      14,
+      22,
+      88,
+      26,
+      29,
+      12,
+      24
+    ]
+  },
+  "chronological_sensitivity": {
+    "models": [
+      {
+        "model": "Logistic regression",
+        "cv": 0.7553571428571428,
+        "best": {
+          "logisticregression__C": 1
+        },
+        "test": 0.7222222222222222,
+        "balanced": 0.43333333333333335,
+        "cm": [
+          [
+            0,
+            3
+          ],
+          [
+            2,
+            13
+          ]
+        ],
+        "pred": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "model": "Support vector machine",
+        "cv": 0.7964285714285715,
+        "best": {
+          "svc__C": 31.622776601683793,
+          "svc__gamma": 0.001,
+          "svc__kernel": "linear"
+        },
+        "test": 0.7777777777777778,
+        "balanced": 0.4666666666666667,
+        "cm": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            14
+          ]
+        ],
+        "pred": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "model": "Decision tree",
+        "cv": 0.8535714285714286,
+        "best": {
+          "decisiontreeclassifier__criterion": "gini",
+          "decisiontreeclassifier__max_depth": 4,
+          "decisiontreeclassifier__min_samples_leaf": 2,
+          "decisiontreeclassifier__min_samples_split": 5,
+          "decisiontreeclassifier__splitter": "random"
+        },
+        "test": 0.6666666666666666,
+        "balanced": 0.4,
+        "cm": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            12
+          ]
+        ],
+        "pred": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "model": "K-nearest neighbors",
+        "cv": 0.7839285714285714,
+        "best": {
+          "kneighborsclassifier__algorithm": "auto",
+          "kneighborsclassifier__n_neighbors": 1,
+          "kneighborsclassifier__p": 1
+        },
+        "test": 0.7222222222222222,
+        "balanced": 0.43333333333333335,
+        "cm": [
+          [
+            0,
+            3
+          ],
+          [
+            2,
+            13
+          ]
+        ],
+        "pred": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    "winner": {
+      "model": "Decision tree",
+      "cv": 0.8535714285714286,
+      "best": {
+        "decisiontreeclassifier__criterion": "gini",
+        "decisiontreeclassifier__max_depth": 4,
+        "decisiontreeclassifier__min_samples_leaf": 2,
+        "decisiontreeclassifier__min_samples_split": 5,
+        "decisiontreeclassifier__splitter": "random"
+      },
+      "test": 0.6666666666666666,
+      "balanced": 0.4,
+      "cm": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          12
+        ]
+      ],
+      "pred": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "baseline": {
+      "model": "Majority baseline",
+      "cv": 0.625,
+      "best": null,
+      "test": 0.8333333333333334,
+      "balanced": 0.5,
+      "cm": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          15
+        ]
+      ],
+      "pred": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "train": 72,
+    "test": 18,
+    "features": 16,
+    "actual": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "test_flights": [
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90
+    ]
+  },
+  "versions": {
+    "Python": "3.14.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.9.0",
+    "SQLite": "3.50.4",
+    "Folium": "1.0.0"
+  }
+}

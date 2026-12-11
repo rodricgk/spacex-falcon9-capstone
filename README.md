@@ -5,7 +5,7 @@ IBM Applied Data Science Capstone reproduction, run on 11 December 2026. The pro
 ## Results
 
 - In the API-derived cohort, 60 of 90 launch records had a positive landing label. The label includes successful ocean tests.
-- In the separate SQLite dataset, 61 of 101 records had a landing outcome labeled as successful (60.40%). The denominator includes records with no landing attempt.
+- In the separate SQLite dataset, 61 of 101 records had a landing outcome labeled as successful (60.40%). The denominator includes records with no landing attempt. [Landing success-rate query](results/queries.sql#L23)
 - All four classifiers classified 15 of 18 records correctly on the random holdout. The decision tree had the highest mean training cross-validation accuracy (86.1%). On the chronological holdout with fewer features, it classified 12 of 18 records correctly, compared with 15 of 18 for the majority baseline.
 
 ## Lab notebooks
@@ -21,7 +21,7 @@ IBM Applied Data Science Capstone reproduction, run on 11 December 2026. The pro
 | [07. Plotly Dash](notebooks/07_Plotly_Dash.ipynb) | Site and payload filters, with callback results |
 | [08. Classification](notebooks/08_Classification.ipynb) | Cross-validation, holdout predictions and confusion matrices |
 
-The [results summary notebook](notebooks/Capstone_Results.ipynb) summarizes the cohort sizes, SQL results and model comparison.
+The [results summary notebook](notebooks/Capstone_Results.ipynb) collects the cohort counts, the original SQL outputs and the model comparison. The SQLite lab above includes the additional landing success-rate output.
 
 ## Saved files
 

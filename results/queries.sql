@@ -17,3 +17,18 @@ SELECT DISTINCT booster,mass FROM flights WHERE mass=(SELECT MAX(mass) FROM flig
 SELECT date,booster,site,landing FROM flights WHERE date LIKE "2015-%" AND landing="Failure (drone ship)" ORDER BY date;
 
 SELECT landing,COUNT(*) AS n FROM flights WHERE date BETWEEN "2010-06-04" AND "2017-03-20" GROUP BY landing ORDER BY n DESC,landing;
+
+-- Landing success rate by site and overall. The denominator includes all records.
+
+WITH labeled AS (
+  SELECT site, CASE WHEN landing LIKE 'Success%' THEN 1 ELSE 0 END AS ok
+  FROM flights
+), counts AS (
+  SELECT site, SUM(ok) AS successful, COUNT(*) AS records FROM labeled GROUP BY site
+  UNION ALL
+  SELECT 'All sites', SUM(ok), COUNT(*) FROM labeled
+)
+SELECT site, successful, records,
+       ROUND(100.0 * successful / records, 2) AS landing_success_rate_pct
+FROM counts
+ORDER BY (site = 'All sites'), landing_success_rate_pct DESC, site;

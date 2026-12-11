@@ -101,7 +101,25 @@ queries = [
     ('Landing outcome, Rows','SELECT landing,COUNT(*) AS n FROM flights WHERE date BETWEEN "2010-06-04" AND "2017-03-20" GROUP BY landing ORDER BY n DESC,landing'),
 ]
 answers = [{'columns':cols.split(', '), 'query':q, 'rows':con.execute(q).fetchall()} for cols,q in queries]
-(O/'queries.sql').write_text('\n\n'.join(q+';' for _,q in queries), encoding='utf-8')
+landing_rate_sql = """WITH labeled AS (
+  SELECT site, CASE WHEN landing LIKE 'Success%' THEN 1 ELSE 0 END AS ok
+  FROM flights
+), counts AS (
+  SELECT site, SUM(ok) AS successful, COUNT(*) AS records FROM labeled GROUP BY site
+  UNION ALL
+  SELECT 'All sites', SUM(ok), COUNT(*) FROM labeled
+)
+SELECT site, successful, records,
+       ROUND(100.0 * successful / records, 2) AS landing_success_rate_pct
+FROM counts
+ORDER BY (site = 'All sites'), landing_success_rate_pct DESC, site"""
+landing_rates = [{'site':site,'successes':success,'records':records,'rate_pct':rate}
+                 for site,success,records,rate in con.execute(landing_rate_sql)]
+assert sum(row['records'] for row in landing_rates[:-1]) == landing_rates[-1]['records'] == len(sql)
+assert sum(row['successes'] for row in landing_rates[:-1]) == landing_rates[-1]['successes']
+(O/'queries.sql').write_text('\n\n'.join([*(q+';' for _,q in queries),
+    '-- Landing success rate by site and overall. The denominator includes all records.',
+    landing_rate_sql+';']), encoding='utf-8')
 dash_data = pd.read_csv(W/'spacex_launch_dash.csv')
 assert geo[['Flight Number','Launch Site','class']].equals(dash_data[['Flight Number','Launch Site','class']])
 sites = geo.groupby('Launch Site').agg(Lat=('Lat','first'),Long=('Long','first'),size=('class','size'),success=('class','sum')).reset_index()
@@ -286,6 +304,7 @@ def json_convert(v):
 hashes={n:hashlib.sha256((W/n).read_bytes()).hexdigest() for n in sources if (W/n).exists()}
 out={'eda':eda,'api':{'rows':len(raw),'single':len(single),'falcon9':int(normalized.rocket.eq('5e9d0d95eda69973a809d1ec').sum()),
         'selected':len(selected),'columns':len(normalized.columns)},'sql':answers,'sql_n':len(sql),'sql_date_changes':date_changes,
+     'sql_landing_success_rate':{'query':landing_rate_sql,'rows':landing_rates,'scope':'All SQL records, including no attempt'},
      'dash':dash,'geo':{'pad':list(pad),'proximity':prox},'ml':ml,'prospective':prospective,
      'sources':sources,'local_sha256':hashes,
      'versions':{'Python':platform.python_version(),'pandas':pd.__version__,'scikit-learn':sklearn.__version__,

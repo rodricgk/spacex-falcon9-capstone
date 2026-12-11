@@ -1147,5 +1147,41 @@
     "scikit-learn": "1.9.0",
     "SQLite": "3.50.4",
     "Folium": "1.0.0"
+  },
+  "sql_landing_success_rate": {
+    "query": "WITH labeled AS (\n  SELECT site, CASE WHEN landing LIKE 'Success%' THEN 1 ELSE 0 END AS ok\n  FROM flights\n), counts AS (\n  SELECT site, SUM(ok) AS successful, COUNT(*) AS records FROM labeled GROUP BY site\n  UNION ALL\n  SELECT 'All sites', SUM(ok), COUNT(*) FROM labeled\n)\nSELECT site, successful, records,\n       ROUND(100.0 * successful / records, 2) AS landing_success_rate_pct\nFROM counts\nORDER BY (site = 'All sites'), landing_success_rate_pct DESC, site",
+    "rows": [
+      {
+        "site": "KSC LC-39A",
+        "successes": 20,
+        "records": 25,
+        "rate_pct": 80.0
+      },
+      {
+        "site": "CCAFS SLC-40",
+        "successes": 25,
+        "records": 34,
+        "rate_pct": 73.53
+      },
+      {
+        "site": "VAFB SLC-4E",
+        "successes": 10,
+        "records": 16,
+        "rate_pct": 62.5
+      },
+      {
+        "site": "CCAFS LC-40",
+        "successes": 6,
+        "records": 26,
+        "rate_pct": 23.08
+      },
+      {
+        "site": "All sites",
+        "successes": 61,
+        "records": 101,
+        "rate_pct": 60.4
+      }
+    ],
+    "scope": "All SQL records, including no attempt"
   }
 }

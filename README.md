@@ -1,46 +1,48 @@
 # Falcon 9 first-stage landing prediction
 
-This repository reproduces the SpaceX labs for the IBM Applied Data Science Capstone. The results are from a new execution on 11 December 2026. The workflow covers API snapshot validation, web table extraction, data cleaning, exploratory charts, SQLite, Folium, Plotly Dash, and classification.
+IBM Applied Data Science Capstone reproduction, run on 11 December 2026. The project uses historical launch records to estimate whether the first stage received a successful landing label.
 
-## Findings
+## Results
 
-- The API-derived cohort contains 90 historical records and 60 positive landing labels (66.7%). Its label includes successful ocean tests.
-- The four classifiers tied at 15 correct predictions out of 18 on the random holdout. The decision tree led training cross-validation at 86.1%.
-- With a chronological holdout and a restricted feature set, the selected decision tree reached 66.7% accuracy. The majority baseline reached 83.3%.
+- In the API-derived cohort, 60 of 90 launch records had a positive landing label. The label includes successful ocean tests.
+- In the separate SQLite dataset, 61 of 101 records had a landing outcome labeled as successful (60.40%). The denominator includes records with no landing attempt.
+- All four classifiers classified 15 of 18 records correctly on the random holdout. The decision tree had the highest mean training cross-validation accuracy (86.1%). On the chronological holdout with fewer features, it classified 12 of 18 records correctly, compared with 15 of 18 for the majority baseline.
 
-## Executed lab notebooks
+## Lab notebooks
 
-Each numbered notebook includes the lab code, its executed outputs and checks against the verified run where applicable.
+| Notebook | What to inspect |
+| --- | --- |
+| [01. SpaceX API collection](notebooks/01_SpaceX_API_Collection.ipynb) | Selection from the API snapshot and verification against the course export |
+| [02. Web table extraction](notebooks/02_Web_Table_Extraction.ipynb) | Parsing and validation of 77 Falcon 9 flight rows |
+| [03. Data wrangling](notebooks/03_Data_Wrangling.ipynb) | Landing labels, missing values and validation against the course data |
+| [04. Exploratory visualization](notebooks/04_EDA_Visualizations.ipynb) | Six plots covering launch site, payload, orbit and year |
+| [05. SQLite analysis](notebooks/05_EDA_SQL.ipynb) | Eleven executed queries, including landing success rates by site and overall |
+| [06. Folium maps](notebooks/06_Folium_Maps.ipynb) | Launch locations, outcome clusters and reference-point distances |
+| [07. Plotly Dash](notebooks/07_Plotly_Dash.ipynb) | Site and payload filters, with callback results |
+| [08. Classification](notebooks/08_Classification.ipynb) | Cross-validation, holdout predictions and confusion matrices |
 
-- [01 · SpaceX API collection](notebooks/01_SpaceX_API_Collection.ipynb)
-- [02 · Web table extraction](notebooks/02_Web_Table_Extraction.ipynb)
-- [03 · Data wrangling](notebooks/03_Data_Wrangling.ipynb)
-- [04 · Exploratory visualization](notebooks/04_EDA_Visualizations.ipynb)
-- [05 · SQLite queries](notebooks/05_EDA_SQL.ipynb)
-- [06 · Folium maps](notebooks/06_Folium_Maps.ipynb)
-- [07 · Plotly Dash](notebooks/07_Plotly_Dash.ipynb)
-- [08 · Classification](notebooks/08_Classification.ipynb)
+The [results summary notebook](notebooks/Capstone_Results.ipynb) summarizes the cohort sizes, SQL results and model comparison.
 
-The browser used the interactive Folium maps and the running Dash app to capture the evidence in the submission. The web extraction uses the [attributed historical table snapshot](data/wiki-launch-rows.html).
+## Saved files
 
-## Inspect the results
+- [Results JSON](results/published_results.json) contains the metrics, predictions, model settings and runtime versions.
+- [SQL queries](results/queries.sql) and [date corrections](results/sql_date_corrections.csv) document the database analysis.
+- Download the HTML for the [launch-site map](results/folium_sites.html), [outcome clusters](results/folium_outcomes.html) or [proximity map](results/folium_proximity.html). Open each file locally with Internet access to load the basemap.
 
-- [Consolidated notebook with executed outputs](notebooks/Capstone_Results.ipynb)
-- [Machine-readable results and confusion matrices](results/published_results.json)
-- [SQL queries](results/queries.sql) and [verified date corrections](results/sql_date_corrections.csv)
-- Folium maps for [sites](results/folium_sites.html), [outcomes](results/folium_outcomes.html), and [proximity](results/folium_proximity.html). Save the HTML files locally and open them in a browser with Internet access for the basemap.
-- [Browser extraction for the historical Wikipedia tables](scrape_wikipedia.mjs)
+## Reproduce the analysis
 
-## Reproduce the run
+Run these commands from the repository root.
 
-From the root of the repository, with Python and a working Internet connection:
+```bash
+python -m pip install -r requirements.txt
+python fetch_inputs.py
+python run_labs.py
+```
 
-    python -m pip install -r requirements.txt
-    python fetch_inputs.py
-    python run_labs.py
+Start the dashboard with `python run_labs.py --dashboard` and open [localhost:8050](http://127.0.0.1:8050).
 
-To open the Dash app, run the following command, then visit [localhost:8050](http://127.0.0.1:8050).
+## Data sources
 
-    python run_labs.py --dashboard
+The [source manifest](manifest.json) pins inputs from the course mirrors by Git blob ID. The frozen API response supplies the launch records. The enriched course export supplies rocket, payload, booster and launchpad details. The API-derived cohort, the SQLite records and the 56-record Folium and Dash sample describe different sets of launches.
 
-The [source manifest](manifest.json) points to the public course mirrors and pins each source using its Git blob ID. The inputs are retrieved from their upstream hosts. The mirrored API snapshot supplies the launch records and the course-enriched CSV supplies the lookup fields. The historical 2010–2019 Wikipedia archive supplies the separate web extraction. The SQL and interactive cohorts have distinct coverage and should be interpreted individually. The course data and the teaching template retain their respective upstream attribution.
+The web lab parses an [attributed snapshot of the historical Wikipedia launch table](data/wiki-launch-rows.html). The [browser extraction script](scrape_wikipedia.mjs) records how those rows were selected. The course data and teaching template retain their upstream attribution.

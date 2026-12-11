@@ -4,7 +4,7 @@
 # Locally regenerated artifacts
 /results/results.json
 /results/falcon9_rebuilt_labels.csv
-/results/sql_date_corrections.csv
+/results/wiki_falcon9_extracted.csv
 __pycache__/
 .ipynb_checkpoints/
 .venv/

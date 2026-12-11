@@ -41,6 +41,8 @@ python run_labs.py
 
 Start the dashboard with `python run_labs.py --dashboard` and open [localhost:8050](http://127.0.0.1:8050).
 
+The run writes fresh model fits and holdout predictions to `results/results.json`. The [published results](results/published_results.json) record the original course reproduction. The chronological evaluation trains on the first 72 launches and tests on the last 18. Hyperparameter selection within those 72 launches uses stratified cross-validation, so only the final holdout evaluates a strictly later period.
+
 ## Data sources
 
 The [source manifest](manifest.json) pins inputs from the course mirrors by Git blob ID. The frozen API response supplies the launch records. The enriched course export supplies rocket, payload, booster and launchpad details. The API-derived cohort, the SQLite records and the 56-record Folium and Dash sample describe different sets of launches.

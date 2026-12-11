@@ -2,7 +2,6 @@ from pathlib import Path
 import hashlib
 import json
 import math
-import os
 import re
 import sys
 import platform
@@ -281,17 +280,19 @@ def evaluate(x,y,train,test,features,seed=2):
 
 y = d.Class
 train,test=train_test_split(np.arange(len(d)),test_size=.2,random_state=2)
-cache_path=O/'results.json'
-cached=json.loads(cache_path.read_text(encoding='utf-8')) if os.getenv('CAPSTONE_REUSE_MODEL_OUTPUTS')=='1' else {}
-ml=cached.get('ml') or evaluate(course_x,y,train,test,course_x.shape[1])
+ml=evaluate(course_x,y,train,test,course_x.shape[1])
 # Prospective check uses chronological split and omits landing-pad, serial, and configuration fields.
+launch_dates = pd.to_datetime(d['Date'], errors='raise')
+if (len(d) != 90 or launch_dates.isna().any() or not launch_dates.is_monotonic_increasing
+        or launch_dates.iloc[71] >= launch_dates.iloc[72]):
+    raise ValueError("The chronological evaluation requires 72 earlier launches followed by 18 later launches.")
 simple_cols = ['PayloadMass','Flights','Block','ReusedCount','Orbit','LaunchSite']
 plain=d[simple_cols].copy()
 # Convert exactly the categories known in the training cohort. Unseen test categories become all-zero.
 for field in ['Orbit','LaunchSite']:
     plain[field]=pd.Categorical(plain[field], categories=sorted(plain[field].iloc[:72].unique()))
 simple_x=pd.get_dummies(plain,columns=['Orbit','LaunchSite'],dtype=int)
-prospective=cached.get('prospective') or evaluate(simple_x,y,np.arange(72),np.arange(72,90),simple_x.shape[1])
+prospective=evaluate(simple_x,y,np.arange(72),np.arange(72,90),simple_x.shape[1])
 for results, indices in [(ml,train),(prospective,np.arange(72))]:
     majority = DummyClassifier(strategy='most_frequent')
     results['baseline']['cv'] = cross_val_score(

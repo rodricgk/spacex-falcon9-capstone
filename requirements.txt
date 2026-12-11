@@ -5,3 +5,6 @@ threadpoolctl
 folium
 dash
 plotly
+matplotlib
+beautifulsoup4
+ipykernel

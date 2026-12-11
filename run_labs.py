@@ -110,11 +110,20 @@ center = [30,-100]
 bounds = [[24,-124],[39,-76]]
 success_color = '#126F68'
 other_color = '#A64D3B'
+def map_key(map_object, title, lines):
+    from html import escape
+    labels = '<br>'.join(escape(line) for line in lines)
+    panel = ('<div style="position:fixed;bottom:27px;left:17px;z-index:9999;background:white;'
+             'padding:12px 15px;border:1px solid #b9c7d8;border-radius:6px;'
+             'font:14px/1.55 Arial;color:#18304b"><strong>'+escape(title)+'</strong><br>'+labels+'</div>')
+    map_object.get_root().html.add_child(folium.Element(panel))
+
 m = folium.Map(location=center,zoom_start=4)
 m.fit_bounds(bounds)
 for _,r in sites.iterrows():
     folium.CircleMarker([r.Lat,r.Long],radius=8,color='#1458A7',fill=True,
         tooltip=r['Launch Site']).add_to(m)
+map_key(m,'Course launch site labels',sites['Launch Site'].tolist())
 m.save(O/'folium_sites.html')
 m = folium.Map(location=center,zoom_start=4)
 m.fit_bounds(bounds)
@@ -122,6 +131,7 @@ cluster = MarkerCluster().add_to(m)
 for _,r in geo.iterrows():
     folium.Marker([r.Lat,r.Long],tooltip=f"{r['Launch Site']} / Flight {r['Flight Number']} / Class {r['class']}",
         icon=folium.Icon(color='green' if r['class'] else 'red')).add_to(cluster)
+map_key(m,'Landing outcome markers',['Green: Class 1','Red: Class 0','Open a cluster to inspect individual launches'])
 m.save(O/'folium_outcomes.html')
 
 def haversine(a,b):
@@ -137,13 +147,16 @@ points = [
     ('Highway',28.56385,-80.57088),
 ]
 m = folium.Map(location=pad,zoom_start=15)
-folium.Marker(pad,tooltip='CCAFS SLC-40').add_to(m)
+folium.Marker(pad,tooltip=folium.Tooltip('CCAFS SLC-40',permanent=True,direction='bottom',offset=(0,8))).add_to(m)
 prox = []
 for name,lat,lon in points:
     distance = haversine(pad,(lat,lon))
     prox.append({'label':name, 'lat':lat, 'lon':lon, 'km':distance})
-    folium.Marker([lat,lon],tooltip=f'{name} / {distance:.2f} km').add_to(m)
+    direction = {'Coastline':'right','Railway':'left','Highway':'top'}[name]
+    folium.Marker([lat,lon],tooltip=folium.Tooltip(f'{name} / {distance:.2f} km',permanent=True,direction=direction)).add_to(m)
     folium.PolyLine([pad,(lat,lon)], tooltip=f'{distance:.2f} km').add_to(m)
+m.fit_bounds([pad, *((a,b) for _,a,b in points)],padding=(115,85),max_zoom=16)
+map_key(m,'Selected reference points',['Straight-line Haversine distance from CCAFS SLC-40'])
 m.save(O/'folium_proximity.html')
 
 site_names = sites['Launch Site'].tolist()
@@ -153,22 +166,42 @@ def pie_fig(site):
     subset = dash_data[dash_data['Launch Site'].eq(site)]
     if site == 'All sites':
         counts = dash_data[dash_data['class'].eq(1)]['Launch Site'].value_counts().rename_axis('Site').reset_index(name='Count')
-        return px.pie(counts, names='Site', values='Count')
+        fig=px.pie(counts,names='Site',values='Count',title='Share of successful records by site')
+        return fig.update_traces(textinfo='percent+value').update_layout(height=430)
     counts = subset['class'].map({0:'Other',1:'Success'}).value_counts().rename_axis('Outcome').reset_index(name='Count')
-    return px.pie(counts, names='Outcome', values='Count')
+    fig=px.pie(counts,names='Outcome',values='Count',title=f'Landing outcomes at {site}')
+    return fig.update_traces(textinfo='percent+value').update_layout(height=430)
 def scatter_fig(site, limits):
     subset = dash_data[dash_data[mass].between(*limits)]
     if site != 'All sites':
         subset = subset[subset['Launch Site'].eq(site)]
-    return px.scatter(subset, x=mass, y='class', color=booster, hover_data=['Launch Site'])
+    fig=px.scatter(subset,x=mass,y='class',color=booster,hover_data=['Launch Site'],
+        title=f'Payload vs. landing outcome ({len(subset)} records)',labels={'class':'Landing class'})
+    fig.update_yaxes(tickvals=[0,1],range=[-.2,1.2])
+    return fig.update_xaxes(range=[0,max_mass]).update_layout(height=415)
 app = Dash(__name__)
 max_mass = int(np.ceil(dash_data[mass].max()/1000)*1000)
-app.layout = html.Main([html.H1('Falcon 9 landing outcomes'),
-    dcc.Dropdown(id='site',options=['All sites',*site_names],value='All sites',clearable=False),
-    dcc.Graph(id='pie'),dcc.RangeSlider(0,max_mass,100,id='payload',value=[0,max_mass]),
-    dcc.Graph(id='scatter')])
+app.layout = html.Main([
+    html.H1('Falcon 9 landing outcomes',style={'margin':'0 0 12px','color':'#154580','fontSize':'30px'}),
+    html.Label('Launch site',htmlFor='site',style={'fontWeight':'bold'}),
+    dcc.Dropdown(id='site',options=['All sites',*site_names],value='All sites',clearable=False,
+        style={'margin':'6px 0 12px','maxWidth':'420px'}),
+    dcc.Tabs(id='view',value='outcomes',children=[
+      dcc.Tab(label='Landing outcomes',value='outcomes'),dcc.Tab(label='Payload analysis',value='payload')]),
+    html.Div(dcc.Graph(id='pie',config={'displayModeBar':False}),id='outcome-view'),
+    html.Div([html.Label('Payload range (kg)',style={'fontWeight':'bold'}),
+        dcc.RangeSlider(0,max_mass,100,id='payload',value=[0,max_mass],
+            marks={i:f'{i:,}' for i in range(0,max_mass+1,1000)},
+            tooltip={'always_visible':True,'placement':'bottom'},allowCross=False),
+        dcc.Graph(id='scatter',config={'displayModeBar':False})],
+        id='payload-view',style={'display':'none'})],
+    style={'maxWidth':'1170px','margin':'16px auto','padding':'14px 32px','fontFamily':'Arial','color':'#172c46'})
 app.callback(Output('pie','figure'),Input('site','value'))(pie_fig)
 app.callback(Output('scatter','figure'),Input('site','value'),Input('payload','value'))(scatter_fig)
+@app.callback(Output('outcome-view','style'),Output('payload-view','style'),Input('view','value'))
+def show_view(view):
+    hidden={'display':'none'}
+    return ({},hidden) if view=='outcomes' else (hidden,{'paddingTop':'18px'})
 test = app.server.test_client()
 assert test.get('/_dash-layout').status_code == test.get('/_dash-dependencies').status_code == 200
 def invoke(output, values):

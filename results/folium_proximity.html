@@ -16,7 +16,7 @@
             <meta name="viewport" content="width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
             <style>
-                #map_87167b5328aca6a71a28faeaeb656483 {
+                #map_5ded18d3df871cc34fd443010b3bbc58 {
                     position: relative;
                     width: 100.0vw;
                     height: 100.0vh;
@@ -257,15 +257,16 @@
 </head>
 <body>
     
+    <div style="position:fixed;bottom:27px;left:17px;z-index:9999;background:white;padding:12px 15px;border:1px solid #b9c7d8;border-radius:6px;font:14px/1.55 Arial;color:#18304b"><strong>Selected reference points</strong><br>Straight-line Haversine distance from CCAFS SLC-40</div>
     
-            <div class="folium-map" id="map_87167b5328aca6a71a28faeaeb656483" ></div>
+            <div class="folium-map" id="map_5ded18d3df871cc34fd443010b3bbc58" ></div>
         
 </body>
 <script>
     
     
-            var map_87167b5328aca6a71a28faeaeb656483 = L.map(
-                "map_87167b5328aca6a71a28faeaeb656483",
+            var map_5ded18d3df871cc34fd443010b3bbc58 = L.map(
+                "map_5ded18d3df871cc34fd443010b3bbc58",
                 {
                     center: [28.563197177407144, -80.57682003124195],
                     crs: L.CRS.EPSG3857,
@@ -282,7 +283,7 @@
 
         
     
-            var tile_layer_d33e8e5b6d8f030b973323720054b6ca = L.tileLayer(
+            var tile_layer_3a06ab240d1cc84f1d694b369b52fe4b = L.tileLayer(
                 "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
                 {
   "minZoom": 0,
@@ -299,50 +300,55 @@
             );
         
     
-            tile_layer_d33e8e5b6d8f030b973323720054b6ca.addTo(map_87167b5328aca6a71a28faeaeb656483);
+            tile_layer_3a06ab240d1cc84f1d694b369b52fe4b.addTo(map_5ded18d3df871cc34fd443010b3bbc58);
         
     
-            var marker_7f84f4816021afd88c484dad783f99ee = L.marker(
+            var marker_26a950bc8b4c3d3614652b8c78524a5c = L.marker(
                 [28.563197177407144, -80.57682003124195],
                 {
 }
-            ).addTo(map_87167b5328aca6a71a28faeaeb656483);
+            ).addTo(map_5ded18d3df871cc34fd443010b3bbc58);
         
     
-            marker_7f84f4816021afd88c484dad783f99ee.bindTooltip(
+            marker_26a950bc8b4c3d3614652b8c78524a5c.bindTooltip(
                 `<div>
                      CCAFS SLC-40
                  </div>`,
                 {
+  "permanent": true,
+  "direction": "bottom",
+  "offset": [0, 8],
   "sticky": true,
 }
             );
         
     
-            var marker_b8c372fc3e576de671857c769cf7bf54 = L.marker(
+            var marker_66e0257c9ef9aa6458f67affbf6a4aa4 = L.marker(
                 [28.56409, -80.56806],
                 {
 }
-            ).addTo(map_87167b5328aca6a71a28faeaeb656483);
+            ).addTo(map_5ded18d3df871cc34fd443010b3bbc58);
         
     
-            marker_b8c372fc3e576de671857c769cf7bf54.bindTooltip(
+            marker_66e0257c9ef9aa6458f67affbf6a4aa4.bindTooltip(
                 `<div>
                      Coastline / 0.86 km
                  </div>`,
                 {
+  "permanent": true,
+  "direction": "right",
   "sticky": true,
 }
             );
         
     
-            var poly_line_7b2ce4e4018f766795526150e5db30b5 = L.polyline(
+            var poly_line_289da07c938a1bba42d7828c4eb56803 = L.polyline(
                 [[28.563197177407144, -80.57682003124195], [28.56409, -80.56806]],
                 {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
-            ).addTo(map_87167b5328aca6a71a28faeaeb656483);
+            ).addTo(map_5ded18d3df871cc34fd443010b3bbc58);
         
     
-            poly_line_7b2ce4e4018f766795526150e5db30b5.bindTooltip(
+            poly_line_289da07c938a1bba42d7828c4eb56803.bindTooltip(
                 `<div>
                      0.86 km
                  </div>`,
@@ -352,30 +358,32 @@
             );
         
     
-            var marker_9175b8e4b203d07cdd97be23a8144e98 = L.marker(
+            var marker_e9e5ae5e55ce3f20aa48847e5b030afe = L.marker(
                 [28.57217, -80.58528],
                 {
 }
-            ).addTo(map_87167b5328aca6a71a28faeaeb656483);
+            ).addTo(map_5ded18d3df871cc34fd443010b3bbc58);
         
     
-            marker_9175b8e4b203d07cdd97be23a8144e98.bindTooltip(
+            marker_e9e5ae5e55ce3f20aa48847e5b030afe.bindTooltip(
                 `<div>
                      Railway / 1.30 km
                  </div>`,
                 {
+  "permanent": true,
+  "direction": "left",
   "sticky": true,
 }
             );
         
     
-            var poly_line_e5198d3a6c417dc73c31238bda634d9e = L.polyline(
+            var poly_line_51816666b8e8b24cd843acbca128d1b3 = L.polyline(
                 [[28.563197177407144, -80.57682003124195], [28.57217, -80.58528]],
                 {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
-            ).addTo(map_87167b5328aca6a71a28faeaeb656483);
+            ).addTo(map_5ded18d3df871cc34fd443010b3bbc58);
         
     
-            poly_line_e5198d3a6c417dc73c31238bda634d9e.bindTooltip(
+            poly_line_51816666b8e8b24cd843acbca128d1b3.bindTooltip(
                 `<div>
                      1.30 km
                  </div>`,
@@ -385,16 +393,34 @@
             );
         
     
-            var marker_dda53619531eb08e0136be63f98b6ef0 = L.marker(
+            var marker_83c0efd13e4f094bffe85ad51e6d88b2 = L.marker(
                 [28.56385, -80.57088],
                 {
 }
-            ).addTo(map_87167b5328aca6a71a28faeaeb656483);
+            ).addTo(map_5ded18d3df871cc34fd443010b3bbc58);
         
     
-            marker_dda53619531eb08e0136be63f98b6ef0.bindTooltip(
+            marker_83c0efd13e4f094bffe85ad51e6d88b2.bindTooltip(
                 `<div>
                      Highway / 0.58 km
+                 </div>`,
+                {
+  "permanent": true,
+  "direction": "top",
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_ff9c99017e3b8ce649c293c5039c9282 = L.polyline(
+                [[28.563197177407144, -80.57682003124195], [28.56385, -80.57088]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_5ded18d3df871cc34fd443010b3bbc58);
+        
+    
+            poly_line_ff9c99017e3b8ce649c293c5039c9282.bindTooltip(
+                `<div>
+                     0.58 km
                  </div>`,
                 {
   "sticky": true,
@@ -402,19 +428,9 @@
             );
         
     
-            var poly_line_5099b173e890a83ecf29a0d555345bb3 = L.polyline(
-                [[28.563197177407144, -80.57682003124195], [28.56385, -80.57088]],
-                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
-            ).addTo(map_87167b5328aca6a71a28faeaeb656483);
-        
-    
-            poly_line_5099b173e890a83ecf29a0d555345bb3.bindTooltip(
-                `<div>
-                     0.58 km
-                 </div>`,
-                {
-  "sticky": true,
-}
+            map_5ded18d3df871cc34fd443010b3bbc58.fitBounds(
+                [[28.563197177407144, -80.57682003124195], [28.56409, -80.56806], [28.57217, -80.58528], [28.56385, -80.57088]],
+                {"maxZoom": 16, "padding": [115, 85]}
             );
         
 </script>

@@ -8,6 +8,12 @@ IBM Applied Data Science Capstone reproduction, run on 11 December 2026. The pro
 - In the separate SQLite dataset, 61 of 101 records had a landing outcome labeled as successful (60.40%). The denominator includes records with no landing attempt. [Landing success-rate query](results/queries.sql#L23)
 - All four classifiers classified 15 of 18 records correctly on the random holdout. The decision tree had the highest mean training cross-validation accuracy (86.1%). On the chronological holdout with fewer features, it classified 12 of 18 records correctly, compared with 15 of 18 for the majority baseline.
 
+### Which flights explain the gap?
+
+On the last 18 launches, **none of the four models identified any of the three class 0 flights** (73, 75 and 77). The tree selected by cross-validation also missed three class 1 flights (83, 89 and 90) that the majority rule classified correctly. Its balanced accuracy was 40%, compared with 50% for that rule. With only three negative examples, one more correct negative would change class 0 recall by 33 percentage points. These results do not establish a predictive advantage on later launches.
+
+Run `python audit_holdouts.py` to verify both published confusion matrices per classifier and list flights gained or lost against the baseline. Use `python audit_holdouts.py results/results.json` after a fresh run. The two experiments change both the split and the feature set, so the difference cannot be attributed to time alone.
+
 ## Lab notebooks
 
 | Notebook | What to inspect |

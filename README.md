@@ -1,18 +1,26 @@
 # Falcon 9 first-stage landing prediction
 
-IBM Applied Data Science Capstone reproduction, run on 11 December 2026. The project uses historical launch records to estimate whether the first stage received a successful landing label.
+When I tested the models on the last 18 Falcon 9 launches, a simple rule beat all four classifiers. **Predicting a successful landing every time got 15 flights right.** The decision tree I selected by cross-validation got 12 right.
+
+I reproduced the IBM Applied Data Science Capstone on 11 December 2026 to see how well historical launch records predicted the first stage’s landing label. The course counts successful ocean tests as successes.
 
 ## Results
 
-- In the API-derived cohort, 60 of 90 launch records had a positive landing label. The label includes successful ocean tests.
-- In the separate SQLite dataset, 61 of 101 records had a landing outcome labeled as successful (60.40%). The denominator includes records with no landing attempt. [Landing success-rate query](results/queries.sql#L23)
-- All four classifiers classified 15 of 18 records correctly on the random holdout. The decision tree had the highest mean training cross-validation accuracy (86.1%). On the chronological holdout with fewer features, it classified 12 of 18 records correctly, compared with 15 of 18 for the majority baseline.
+On the random test set of 18 flights, all four classifiers got 15 right. The decision tree had the highest mean accuracy in cross-validation on the training data (86.1%).
+
+For the second test, I held back the last 18 launches and used fewer features. That changed two things at once, so the drop in the tree’s accuracy can’t be attributed to the later dates alone.
 
 ### Which flights explain the gap?
 
-On the last 18 launches, **none of the four models identified any of the three class 0 flights** (73, 75 and 77). The tree selected by cross-validation also missed three class 1 flights (83, 89 and 90) that the majority rule classified correctly. Its balanced accuracy was 40%, compared with 50% for that rule. With only three negative examples, one more correct negative would change class 0 recall by 33 percentage points. These results do not establish a predictive advantage on later launches.
+Flights 73, 75 and 77 were the only launches in the later test set without a success label (class 0). All four classifiers missed all three. The tree also missed flights 83, 89 and 90. The majority rule correctly labeled all three as successes (class 1).
 
-Run `python audit_holdouts.py` to verify both published confusion matrices per classifier and list flights gained or lost against the baseline. Use `python audit_holdouts.py results/results.json` after a fresh run. The two experiments change both the split and the feature set, so the difference cannot be attributed to time alone.
+The tree’s balanced accuracy was 40%, compared with 50% for the majority rule. With just three class 0 flights, getting one more right would shift recall for that class by 33 percentage points. This test gives little evidence that the models would beat the simple rule on later launches.
+
+Run `python audit_holdouts.py` to check each classifier’s confusion matrix on both test sets and see where its predictions beat or fell short of the majority rule. After fitting the models again, run `python audit_holdouts.py results/results.json`.
+
+### Why the launch counts differ
+
+The API sample used for classification includes 90 launches, 60 of them labeled successful. The separate SQLite exercise counts 61 successes in 101 records (60.40%). Its [landing success-rate query](results/queries.sql#L23) includes launches with no landing attempt in the denominator.
 
 ## Lab notebooks
 
@@ -47,7 +55,9 @@ python run_labs.py
 
 Start the dashboard with `python run_labs.py --dashboard` and open [localhost:8050](http://127.0.0.1:8050).
 
-The run writes fresh model fits and holdout predictions to `results/results.json`. The [published results](results/published_results.json) record the original course reproduction. The chronological evaluation trains on the first 72 launches and tests on the last 18. Hyperparameter selection within those 72 launches uses stratified cross-validation, so only the final holdout evaluates a strictly later period.
+Each run saves the new model fits and predictions to `results/results.json`. The [published results](results/published_results.json) keep the original course run available for comparison.
+
+For the chronological test, I trained on the first 72 launches and evaluated the models on the last 18. I used stratified cross-validation to tune the models within those 72 training flights. Only the final test kept every evaluation flight later than every training flight.
 
 ## Data sources
 
